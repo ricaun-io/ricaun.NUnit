@@ -33,6 +33,8 @@ public static class Program
             Console.WriteLine("--------------");
         }
 
+        Context.Show();
+
         var testAssembly = TestEngine.TestAssembly(file);
         Console.WriteLine(testAssembly);
         Console.WriteLine("--------------");
