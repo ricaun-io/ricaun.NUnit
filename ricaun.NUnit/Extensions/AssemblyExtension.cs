@@ -46,14 +46,31 @@ namespace ricaun.NUnit.Extensions
 
         }
 
+        private static string TryFirstAssemblyName(string[] assemblyFiles, AssemblyName assemblyName)
+        {
+            foreach (var assemblyFile in assemblyFiles)
+            {
+                try
+                {
+                    var fullName = AssemblyName.GetAssemblyName(assemblyFile).FullName;
+                    if (fullName == assemblyName.FullName)
+                        return assemblyFile;
+                }
+                catch
+                {
+                    // ignore when GetAssemblyName fails to resolve assembly name from file
+                }
+            }
+            return null;
+        }
+
         private static Assembly LoadAssemblyReference(Assembly assembly, AssemblyName assemblyName)
         {
             string location = assembly.Location;
             string path = Path.GetDirectoryName(location);
             var files = Directory.GetFiles(path, "*.dll");
 
-            var fileReference = files
-                        .FirstOrDefault(e => AssemblyName.GetAssemblyName(e).FullName == assemblyName.FullName);
+            var fileReference = TryFirstAssemblyName(files, assemblyName);
 
             if (fileReference is not null)
             {
