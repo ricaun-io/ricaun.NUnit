@@ -22,7 +22,7 @@ namespace ricaun.NUnit.App.Tests
             process.StartInfo.RedirectStandardError = true;
 
             process.Start();
-            process.WaitForExit();
+            process.WaitForExit(1000);
 
             var output = process.StandardOutput.ReadToEnd();
             var error = process.StandardError.ReadToEnd();
