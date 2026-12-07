@@ -6,6 +6,9 @@ public static class Program
     {
         TestEngine.Initialize(out var message);
         Console.WriteLine(message);
+        Console.WriteLine("--------------");
+        Context.Show();
+
         if (args.Length == 0)
         {
             Console.WriteLine("Please provide the assembly file path.");
@@ -14,7 +17,6 @@ public static class Program
         var file = args[0];
 
         var testNames = TestEngine.GetTestFullNames(file);
-        Console.WriteLine("--------------");
         Console.WriteLine($"Found {testNames.Length} tests:");
         Console.WriteLine("--------------");
         foreach (var testName in testNames)
@@ -41,6 +43,14 @@ public static class Program
                 Console.WriteLine(exception);
             }
             Console.WriteLine("--------------");
+            Environment.Exit(-1);
+        }
+
+        Context.Show();
+
+        if (testAssembly.TestCount == 0)
+        {
+            Console.WriteLine("No tests found.");
             Environment.Exit(-1);
         }
     }
