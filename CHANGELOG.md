@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [1.6.0] / 2026-12-07
 ### Features
 - Support `NUnit` with version greater than `3.13.3`.
+### App
+- Create `App` project to test `ricaun.NUnit` with `Console` application.
+- Create `App.Tests` to run console application using multiple samples with different `NUnit` version.
 
 ## [1.5.0] / 2025-02-06 - 2025-02-16
 ### Features

@@ -27,6 +27,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SampleMetadataAttribute", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ricaun.NUnit.App", "ricaun.NUnit.App\ricaun.NUnit.App.csproj", "{D7DFD33B-77F7-4A0F-A4D1-DD81C676BC06}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ricaun.NUnit.App.Tests", "ricaun.NUnit.App.Tests\ricaun.NUnit.App.Tests.csproj", "{38898BA7-11F7-470C-83AF-7DE7E50CD576}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -65,6 +67,10 @@ Global
 		{D7DFD33B-77F7-4A0F-A4D1-DD81C676BC06}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D7DFD33B-77F7-4A0F-A4D1-DD81C676BC06}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D7DFD33B-77F7-4A0F-A4D1-DD81C676BC06}.Release|Any CPU.Build.0 = Release|Any CPU
+		{38898BA7-11F7-470C-83AF-7DE7E50CD576}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{38898BA7-11F7-470C-83AF-7DE7E50CD576}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{38898BA7-11F7-470C-83AF-7DE7E50CD576}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{38898BA7-11F7-470C-83AF-7DE7E50CD576}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
