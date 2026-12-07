@@ -49,6 +49,9 @@ namespace ricaun.NUnit
         /// <param name="assemblyFile">Assembly location</param>
         /// <param name="parameters">Parameters to create classes and methods</param>
         /// <returns>The TestAssemblyModel object</returns>
+        /// <remarks>
+        /// Check the <see cref="Exceptions"/> property for any exceptions that occurred during the process.
+        /// </remarks>
         public static TestAssemblyModel TestAssembly(string assemblyFile, params object[] parameters)
         {
             Exceptions.Clear();
@@ -121,6 +124,9 @@ namespace ricaun.NUnit
         /// </summary>
         /// <param name="assemblyFile">The assembly location</param>
         /// <returns>An array of test full names</returns>
+        /// <remarks>
+        /// Check the <see cref="Exceptions"/> property for any exceptions that occurred during the process.
+        /// </remarks>
         public static string[] GetTestFullNames(string assemblyFile)
         {
             Exceptions.Clear();
@@ -129,7 +135,16 @@ namespace ricaun.NUnit
                 try
                 {
                     var testAssembly = new TestAssemblyService(assemblyFile);
-                    ValidateTestAssemblyNUnitVersion(testAssembly.Assembly);
+                    try
+                    {
+                        ValidateTestAssemblyNUnitVersion(testAssembly.Assembly);
+                    }
+                    catch (Exception ex)
+                    {
+                        Exceptions.Add(ex);
+                        Debug.WriteLine(ex);
+                    }
+
                     try
                     {
                         return testAssembly.GetTestFullNames().ToArray();
