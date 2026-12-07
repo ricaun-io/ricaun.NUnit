@@ -97,18 +97,6 @@
     </None>
   </ItemGroup>
 
-  <ItemGroup Condition="$(Configuration.Contains('Debug')) and '$(TargetFramework)' == 'net45'">
-    <PackageReference Include="Newtonsoft.Json" Version="9.*" IncludeAssets="build; compile" PrivateAssets="All" />
-    <PackageReference Include="Revit_All_Main_Versions_API_x64" Version="2015.*" IncludeAssets="build; compile" PrivateAssets="All" />
-  </ItemGroup>
-
-  <ItemGroup Condition="!($(Configuration.Contains('Debug')) and '$(TargetFramework)' == 'net45')">
-    <Compile Remove="Revit\**" />
-    <EmbeddedResource Remove="Revit\**" />
-    <None Remove="Revit\**" />
-    <Page Remove="Revit\**" />
-  </ItemGroup>
-
   <ItemGroup>
     <None Include="Resources\icon.png" />
   </ItemGroup>
