@@ -213,7 +213,14 @@ namespace ricaun.NUnit
         /// <summary>
         /// Version of <see cref="NUnitAttribute"/>
         /// </summary>
-        public static Version VersionNUnit { get; } = typeof(TestEngine).Assembly.GetReferencedAssemblies().FirstOrDefault(e => e.Name.Equals(NUNIT_ASSEMBLY))?.Version;
+        public static Version VersionNUnit { get; } = GetVersionNUnit();
+
+        private static Version GetVersionNUnit()
+        {
+            // Force to load 'NUnitAttribute' assembly.
+            _ = typeof(NUnitAttribute).Assembly.GetName().Version;
+            return typeof(TestEngine).Assembly.GetReferencedAssemblies().FirstOrDefault(e => e.Name.Equals(NUNIT_ASSEMBLY))?.Version;
+        }
 
         /// <summary>
         /// Check if the assembly contains a reference to NUnit
