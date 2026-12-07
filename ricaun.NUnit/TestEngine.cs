@@ -129,6 +129,7 @@ namespace ricaun.NUnit
                 try
                 {
                     var testAssembly = new TestAssemblyService(assemblyFile);
+                    ValidateTestAssemblyNUnitVersion(testAssembly.Assembly);
                     try
                     {
                         return testAssembly.GetTestFullNames().ToArray();
@@ -192,12 +193,12 @@ namespace ricaun.NUnit
         /// <summary>
         /// Version of <see cref="TestEngine"/>
         /// </summary>
-        public static Version Version => typeof(TestEngine).Assembly.GetName().Version;
+        public static Version Version { get; } = typeof(TestEngine).Assembly.GetName().Version;
 
         /// <summary>
         /// Version of <see cref="NUnitAttribute"/>
         /// </summary>
-        public static Version VersionNUnit => typeof(NUnitAttribute).Assembly.GetName().Version;
+        public static Version VersionNUnit { get; } = typeof(TestEngine).Assembly.GetReferencedAssemblies().FirstOrDefault(e => e.Name.Equals(NUNIT_ASSEMBLY))?.Version;
 
         /// <summary>
         /// Check if the assembly contains a reference to NUnit
@@ -254,6 +255,19 @@ namespace ricaun.NUnit
 
             if (nunitReference.Version != VersionNUnit)
             {
+                if (nunitReference.Version.Major == VersionNUnit.Major)
+                {
+                    if (nunitReference.Version < VersionNUnit)
+                    {
+                        var messageLowerMajor = $"'{NUNIT_ASSEMBLY}' version {nunitReference.Version.ToString(3)} is lower than {VersionNUnit.ToString(3)}. Use the version {VersionNUnit.ToString(3)}.";
+                        Debug.WriteLine(messageLowerMajor);
+                        throw new FileLoadException(messageLowerMajor);
+                    }
+
+                    var messageSameMajor = $"'{NUNIT_ASSEMBLY}' version {nunitReference.Version.ToString(3)} has the same major version as {VersionNUnit.ToString(3)}.";
+                    Debug.WriteLine(messageSameMajor);
+                    return;
+                }
                 var message = $"'{NUNIT_ASSEMBLY}' version {nunitReference.Version.ToString(3)} is not allowed. Use the version {VersionNUnit.ToString(3)}.";
                 Debug.WriteLine(message);
                 throw new FileLoadException(message);
