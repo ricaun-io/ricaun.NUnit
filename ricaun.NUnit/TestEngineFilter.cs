@@ -35,19 +35,41 @@ namespace ricaun.NUnit
         public static bool ExplicitEnabled { get; set; } = false;
 
         /// <summary>
-        /// Add Test <paramref name="wildcard"/> and enable <see cref="ExplicitEnabled"/>
+        /// Gets all filter names.
         /// </summary>
-        /// <param name="wildcard"></param>
-        public static void Add(string wildcard)
+        /// <remarks>The returned array preserves the source sequence order.</remarks>
+        /// <returns>An array containing the test names followed by the wildcard names.</returns>
+        public static string[] GetNames()
         {
-            if (string.IsNullOrEmpty(wildcard)) return;
+            return TestNames.Concat(Wildcards).ToArray();
+        }
+
+        /// <summary>
+        /// Add Test <paramref name="names"/> and enable <see cref="ExplicitEnabled"/>
+        /// </summary>
+        /// <param name="names"></param>
+        public static void AddRange(string[] names)
+        {
+            foreach (var name in names)
+            {
+                Add(name);
+            }
+        }
+
+        /// <summary>
+        /// Add Test <paramref name="name"/> and enable <see cref="ExplicitEnabled"/>
+        /// </summary>
+        /// <param name="name"></param>
+        public static void Add(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return;
             ExplicitEnabled = true;
             HasNames.Clear();
 
-            if (WildcardPattern.IsWildcard(wildcard))
-                Wildcards.Add(wildcard);
+            if (WildcardPattern.IsWildcard(name))
+                Wildcards.Add(name);
             else
-                TestNames.Add(wildcard);
+                TestNames.Add(name);
         }
         /// <summary>
         /// Reset and disable <see cref="ExplicitEnabled"/>
