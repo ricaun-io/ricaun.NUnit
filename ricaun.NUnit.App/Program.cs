@@ -18,11 +18,8 @@ public static class Program
 
         var testNames = TestEngine.GetTestFullNames(file);
         Console.WriteLine($"Found {testNames.Length} tests:");
-        Console.WriteLine("--------------");
-        foreach (var testName in testNames)
-        {
-            Console.WriteLine(testName);
-        }
+        //Console.WriteLine("--------------");
+        //Console.WriteLine(string.Join(" ", testNames));
         Console.WriteLine("--------------");
         if (TestEngine.Exceptions.Any())
         {
@@ -34,6 +31,24 @@ public static class Program
         }
 
         Context.Show();
+        var testStopwatch = System.Diagnostics.Stopwatch.StartNew();
+
+        if (testNames.Length > 1)
+        {
+            //TestEngineFilter.Add(testNames[0]);
+            TestEngineFilter.Add("*.Test1");
+            for (int i = 0; i < 1000; i++)
+            {
+                TestEngineFilter.Add(Guid.NewGuid().ToString());
+            }
+        }
+
+        var textResult = string.Empty;
+        TestEngine.Result = new TestModelResult((test) =>
+        {
+            textResult += $"Execute: {testStopwatch.Elapsed} \t{test.FullName}";
+            textResult += Environment.NewLine;
+        });
 
         var testAssembly = TestEngine.TestAssembly(file);
         Console.WriteLine(testAssembly);
@@ -47,6 +62,9 @@ public static class Program
             Console.WriteLine("--------------");
             Environment.Exit(-1);
         }
+
+        Console.Write(textResult);
+        Console.WriteLine($"Execute Total: {testStopwatch.Elapsed}");
 
         Context.Show();
 
