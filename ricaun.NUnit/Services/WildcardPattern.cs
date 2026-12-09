@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 
 namespace ricaun.NUnit.Services
@@ -45,7 +47,25 @@ namespace ricaun.NUnit.Services
         /// <returns></returns>
         public static bool Match(string pattern, string value)
         {
-            return new WildcardPattern(pattern).IsMatch(value);
+            //return new WildcardPattern(pattern).IsMatch(value);
+            if (WildcardPatterns.TryGetValue(pattern, out var wildcardPattern))
+                return wildcardPattern.IsMatch(value);
+
+            wildcardPattern = new WildcardPattern(pattern);
+            WildcardPatterns[pattern] = wildcardPattern;
+            return wildcardPattern.IsMatch(value);
         }
+
+        /// <summary>
+        /// Check if the pattern contains wildcard characters (* or ?)
+        /// </summary>
+        /// <param name="pattern">The pattern to check for wildcard characters.</param>
+        /// <returns>True if the pattern contains wildcard characters, otherwise false.</returns>
+        public static bool IsWildcard(string pattern)
+        {
+            return pattern.Contains("*") || pattern.Contains("?");
+        }
+
+        static Dictionary<string, WildcardPattern> WildcardPatterns = new Dictionary<string, WildcardPattern>();
     }
 }

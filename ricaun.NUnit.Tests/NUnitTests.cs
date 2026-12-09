@@ -41,7 +41,10 @@ namespace ricaun.NUnit.Tests
             Console.WriteLine(fileName);
             Assert.IsTrue(TestEngine.ContainNUnit(pathFile, out AssemblyName assemblyName));
             Console.WriteLine(assemblyName);
-            Assert.AreEqual(TestEngine.VersionNUnit, assemblyName.Version);
+            Console.WriteLine(TestEngine.VersionNUnit);
+            TestEngine.GetTestFullNames(pathFile);
+            foreach (var ex in TestEngine.Exceptions)
+                throw ex;
         }
 
         [Test]

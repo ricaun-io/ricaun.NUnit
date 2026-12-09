@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/Solution/">
+    <File Path="CHANGELOG.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="Build/Build.csproj" />
+  <Project Path="ricaun.NUnit.App.Tests/ricaun.NUnit.App.Tests.csproj" />
+  <Project Path="ricaun.NUnit.App/ricaun.NUnit.App.csproj" />
+  <Project Path="ricaun.NUnit.Tests/ricaun.NUnit.Tests.csproj" />
+  <Project Path="ricaun.NUnit/ricaun.NUnit.csproj" />
+  <Project Path="SampleMetadata/SampleMetadata.csproj" />
+  <Project Path="SampleMetadataAttribute/SampleMetadataAttribute.csproj" />
+  <Project Path="SampleTest.Tests/SampleTest.Tests.csproj" />
+  <Project Path="SampleTest/SampleTest.csproj" />
+</Solution>

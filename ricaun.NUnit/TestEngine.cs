@@ -49,6 +49,10 @@ namespace ricaun.NUnit
         /// <param name="assemblyFile">Assembly location</param>
         /// <param name="parameters">Parameters to create classes and methods</param>
         /// <returns>The TestAssemblyModel object</returns>
+        /// <remarks>
+        /// Check the <see cref="Exceptions"/> property for any exceptions that occurred during the process.
+        /// <see cref="NotSupportedException"/> is thrown if the assembly references version is not compatible.
+        /// </remarks>
         public static TestAssemblyModel TestAssembly(string assemblyFile, params object[] parameters)
         {
             Exceptions.Clear();
@@ -121,6 +125,10 @@ namespace ricaun.NUnit
         /// </summary>
         /// <param name="assemblyFile">The assembly location</param>
         /// <returns>An array of test full names</returns>
+        /// <remarks>
+        /// Check the <see cref="Exceptions"/> property for any exceptions that occurred during the process.
+        /// <see cref="NotSupportedException"/> is thrown if the assembly references version is not compatible.
+        /// </remarks>
         public static string[] GetTestFullNames(string assemblyFile)
         {
             Exceptions.Clear();
@@ -129,6 +137,16 @@ namespace ricaun.NUnit
                 try
                 {
                     var testAssembly = new TestAssemblyService(assemblyFile);
+                    try
+                    {
+                        ValidateTestAssemblyNUnitVersion(testAssembly.Assembly);
+                    }
+                    catch (Exception ex)
+                    {
+                        Exceptions.Add(ex);
+                        Debug.WriteLine(ex);
+                    }
+
                     try
                     {
                         return testAssembly.GetTestFullNames().ToArray();
@@ -158,6 +176,10 @@ namespace ricaun.NUnit
         /// <param name="directoryResolver">The directory resolver</param>
         /// <param name="includeSubDirectories">Flag to include subdirectories</param>
         /// <returns>An array of test full names</returns>
+        /// <remarks>
+        /// Check the <see cref="Exceptions"/> property for any exceptions that occurred during the process.
+        /// <see cref="NotSupportedException"/> is thrown if the assembly references version is not compatible.
+        /// </remarks>
         public static string[] GetTestFullNames(string assemblyFile, string directoryResolver, bool includeSubDirectories = false)
         {
             using (new AssemblyResolveService(directoryResolver, includeSubDirectories))
@@ -192,12 +214,19 @@ namespace ricaun.NUnit
         /// <summary>
         /// Version of <see cref="TestEngine"/>
         /// </summary>
-        public static Version Version => typeof(TestEngine).Assembly.GetName().Version;
+        public static Version Version { get; } = typeof(TestEngine).Assembly.GetName().Version;
 
         /// <summary>
         /// Version of <see cref="NUnitAttribute"/>
         /// </summary>
-        public static Version VersionNUnit => typeof(NUnitAttribute).Assembly.GetName().Version;
+        public static Version VersionNUnit { get; } = GetVersionNUnit();
+
+        private static Version GetVersionNUnit()
+        {
+            // Force to load 'NUnitAttribute' assembly.
+            _ = typeof(NUnitAttribute).Assembly.GetName().Version;
+            return typeof(TestEngine).Assembly.GetReferencedAssemblies().FirstOrDefault(e => e.Name.Equals(NUNIT_ASSEMBLY))?.Version;
+        }
 
         /// <summary>
         /// Check if the assembly contains a reference to NUnit
@@ -254,9 +283,22 @@ namespace ricaun.NUnit
 
             if (nunitReference.Version != VersionNUnit)
             {
+                if (nunitReference.Version.Major == VersionNUnit.Major)
+                {
+                    if (nunitReference.Version < VersionNUnit)
+                    {
+                        var messageLowerMajor = $"'{NUNIT_ASSEMBLY}' version {nunitReference.Version.ToString(3)} is lower than {VersionNUnit.ToString(3)}. Use the version {VersionNUnit.ToString(3)}.";
+                        Debug.WriteLine(messageLowerMajor);
+                        throw new NotSupportedException(messageLowerMajor);
+                    }
+
+                    var messageSameMajor = $"'{NUNIT_ASSEMBLY}' version {nunitReference.Version.ToString(3)} has the same major version as {VersionNUnit.ToString(3)}.";
+                    Debug.WriteLine(messageSameMajor);
+                    return;
+                }
                 var message = $"'{NUNIT_ASSEMBLY}' version {nunitReference.Version.ToString(3)} is not allowed. Use the version {VersionNUnit.ToString(3)}.";
                 Debug.WriteLine(message);
-                throw new FileLoadException(message);
+                throw new NotSupportedException(message);
             }
         }
 
