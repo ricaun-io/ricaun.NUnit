@@ -7,8 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [1.6.0] / 2026-12-07
 ### Features
 - Support `NUnit` with version greater than `3.13.3`.
+- Improve performance by caching wildcard patterns in `TestEngineFilter`.
 ### Updates
 - Add `TryFirstAssemblyName` to fix issue when `dll` is not a valid `AssemblyName`.
+- Update `TestEngineFilter` and `WildcardPattern` to cache wildcard patterns and improve performance.
 ### App
 - Create `App` project to test `ricaun.NUnit` with `Console` application.
 - Create `App.Tests` to run console application using multiple samples with different `NUnit` version.

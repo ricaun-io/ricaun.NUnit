@@ -22,7 +22,12 @@ namespace ricaun.NUnit
         /// <summary>
         /// TestNames
         /// </summary>
-        public static List<string> TestNames { get; private set; } = new List<string>();
+        internal static List<string> TestNames { get; private set; } = new List<string>();
+
+        /// <summary>
+        /// Wildcards
+        /// </summary>
+        internal static List<string> Wildcards { get; private set; } = new List<string>();
 
         /// <summary>
         /// ExplicitEnabled (default: false)
@@ -37,14 +42,21 @@ namespace ricaun.NUnit
         {
             if (string.IsNullOrEmpty(wildcard)) return;
             ExplicitEnabled = true;
-            TestNames.Add(wildcard);
+            HasNames.Clear();
+
+            if (WildcardPattern.IsWildcard(wildcard))
+                Wildcards.Add(wildcard);
+            else
+                TestNames.Add(wildcard);
         }
         /// <summary>
         /// Reset and disable <see cref="ExplicitEnabled"/>
         /// </summary>
         public static void Reset()
         {
+            HasNames.Clear();
             TestNames.Clear();
+            Wildcards.Clear();
             ExplicitEnabled = false;
         }
 
@@ -55,10 +67,19 @@ namespace ricaun.NUnit
         /// <returns></returns>
         public static bool HasName(string name)
         {
-            if (TestNames.Count == 0)
+            if (TestNames.Count == 0 && Wildcards.Count == 0)
                 return true;
 
-            return TestNames.Any(e => WildcardPattern.Match(e, name));
+            if (HasNames.TryGetValue(name, out var match))
+            {
+                return match;
+            }
+
+            var result = TestNames.Contains(name) || Wildcards.Any(e => WildcardPattern.Match(e, name));
+            HasNames[name] = result;
+            return result;
         }
+
+        static Dictionary<string, bool> HasNames = new Dictionary<string, bool>();
     }
 }
