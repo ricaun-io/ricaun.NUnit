@@ -89,6 +89,9 @@ namespace ricaun.NUnit
         /// <returns></returns>
         public static bool HasName(string name)
         {
+            if (string.IsNullOrEmpty(name)) 
+                return false;
+
             if (TestNames.Count == 0 && Wildcards.Count == 0)
                 return true;
 
