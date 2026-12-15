@@ -114,5 +114,11 @@ public static class Program
             Console.WriteLine("No tests found.");
             Environment.Exit(-1);
         }
+
+        if (!testAssembly.Success)
+        {
+            Console.WriteLine("Test failed.");
+            Environment.Exit(-1);
+        }
     }
 }

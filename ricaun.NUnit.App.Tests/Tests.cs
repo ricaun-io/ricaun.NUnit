@@ -10,10 +10,12 @@ namespace ricaun.NUnit.App.Tests
         public static string GetSamplePath(string fileName) => GetDllFilesPath(fileName, "Samples");
         public static IEnumerable<string> GetRevit() => GetDllFilesInFolder("Revit");
         public static string GetRevitPath(string fileName) => GetDllFilesPath(fileName, "Revit");
+        public static IEnumerable<string> GetResource() => GetDllFilesInFolder("Resource");
+        public static string GetResourcePath(string fileName) => GetDllFilesPath(fileName, "Resource");
         private static IEnumerable<string> GetDllFilesInFolder(string folderName)
         {
             var folder = Path.Combine(Folder, folderName);
-            var files = Directory.GetFiles(folder, "*.dll", SearchOption.AllDirectories);
+            var files = Directory.GetFiles(folder, "*.dll", SearchOption.TopDirectoryOnly);
             if (files.Length == 0)
             {
                 return new[] { "No files found in the folder." };
@@ -23,7 +25,7 @@ namespace ricaun.NUnit.App.Tests
         private static string GetDllFilesPath(string fileName, string folderName)
         {
             var folder = Path.Combine(Folder, folderName);
-            var file = Directory.GetFiles(folder, fileName, SearchOption.AllDirectories).FirstOrDefault();
+            var file = Directory.GetFiles(folder, fileName, SearchOption.TopDirectoryOnly).FirstOrDefault();
             if (file == null)
             {
                 throw new FileNotFoundException($"The sample file '{fileName}' was not found in the {folderName} folder.");
@@ -45,27 +47,27 @@ namespace ricaun.NUnit.App.Tests
         }
 
         [TestCaseSource(nameof(GetRevit))]
-        public void RunAppRevit(string revit)
+        public void GetTestAppRevit(string revit)
         {
             var revitPath = GetRevitPath(revit);
-            var result = RunAppRevit(revitPath, null, out var exitCode);
+            var result = GetTestAppRevit(revitPath, null, out var exitCode);
         }
 
         [TestCaseSource(nameof(GetRevit))]
-        public void RunAppRevit_BR(string revit)
+        public void GetTestAppRevit_BR(string revit)
         {
             var revitPath = GetRevitPath(revit);
-            var result = RunAppRevit(revitPath, "pt-BR", out var exitCode);
+            var result = GetTestAppRevit(revitPath, "pt-BR", out var exitCode);
         }
 
         [TestCaseSource(nameof(GetRevit))]
-        public void RunAppRevit_ES(string revit)
+        public void GetTestAppRevit_ES(string revit)
         {
             var revitPath = GetRevitPath(revit);
-            var result = RunAppRevit(revitPath, "es-ES", out var exitCode);
+            var result = GetTestAppRevit(revitPath, "es-ES", out var exitCode);
         }
 
-        private string RunAppRevit(string revitPath, string culture, out int exitCode)
+        private string GetTestAppRevit(string revitPath, string culture, out int exitCode)
         {
 #if NET
             var directoryResolver = @"C:\Program Files\Autodesk\Revit 2025";
@@ -82,6 +84,36 @@ namespace ricaun.NUnit.App.Tests
             Console.WriteLine(result);
             Assert.AreEqual(0, exitCode);
             return result;
+        }
+
+        [TestCaseSource(nameof(GetResource))]
+        public void RunAppResource_ShouldFailWith_NoCulture(string fileName)
+        {
+            var filePath = GetResourcePath(fileName);
+            var runTests = true;
+            var result = App.Run(new[] { filePath }, null, null, runTests, out var exitCode);
+            Console.WriteLine(result);
+            Assert.AreEqual(-1, exitCode);
+        }
+
+        [TestCaseSource(nameof(GetResource))]
+        public void RunAppResource_ShouldSucceedWith_BR(string fileName)
+        {
+            var filePath = GetResourcePath(fileName);
+            var runTests = true;
+            var result = App.Run(new[] { filePath }, "pt-BR", null, runTests, out var exitCode);
+            Console.WriteLine(result);
+            Assert.AreEqual(0, exitCode);
+        }
+
+        [TestCaseSource(nameof(GetResource))]
+        public void RunAppResource_ShouldSucceedWith_ES(string fileName)
+        {
+            var filePath = GetResourcePath(fileName);
+            var runTests = true;
+            var result = App.Run(new[] { filePath }, "es-ES", null, runTests, out var exitCode);
+            Console.WriteLine(result);
+            Assert.AreEqual(0, exitCode);
         }
     }
 }

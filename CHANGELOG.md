@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Create logic to change culture language, directory resolver and run tests in `App` project.
 ### Tests
 - Create `Revit` tests using different culture language.
+- Create `Resource` tests using different culture language with `pt-BR` and `es-ES` resources.
 
 ## [1.6.0] / 2026-12-07
 ### Features
