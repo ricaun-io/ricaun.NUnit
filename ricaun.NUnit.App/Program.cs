@@ -1,12 +1,37 @@
 ﻿using ricaun.NUnit;
+using System.Globalization;
 
 public static class Program
 {
     public static void Main(string[] args)
     {
+        var culture = CultureInfo.InvariantCulture;
+        var cultureName = Environment.GetEnvironmentVariable("RICAUN_DEFAULT_CULTURE");
+        try
+        {
+            culture = CultureInfo.GetCultureInfo(cultureName);
+        }
+        catch { }
+        CultureInfo.DefaultThreadCurrentCulture = culture;
+        CultureInfo.DefaultThreadCurrentUICulture = culture;
+
+        var directoryResolver = Environment.GetEnvironmentVariable("RICAUN_DIRECTORY_RESOLVER");
+
+
+
         TestEngine.Initialize(out var message);
         Console.WriteLine(message);
         Console.WriteLine("--------------");
+        if (!string.IsNullOrEmpty(culture.Name))
+        {
+            Console.WriteLine($"Current Culture: {culture.Name}");
+            Console.WriteLine("--------------");
+        }
+        if (!string.IsNullOrEmpty(directoryResolver))
+        {
+            Console.WriteLine($"Directory Resolver: {directoryResolver}");
+            Console.WriteLine("--------------");
+        }
         Context.Show();
 
         if (args.Length == 0)
@@ -16,10 +41,17 @@ public static class Program
         }
         var file = args[0];
 
-        var testNames = TestEngine.GetTestFullNames(file);
+        var testNames = TestEngine.GetTestFullNames(file, directoryResolver);
         Console.WriteLine($"Found {testNames.Length} tests:");
-        //Console.WriteLine("--------------");
-        //Console.WriteLine(string.Join(" ", testNames));
+        if (testNames.Length < 10)
+        {
+            Console.WriteLine("--------------");
+            //Console.WriteLine(string.Join(" ", testNames));
+            foreach (var testName in testNames)
+            {
+                Console.WriteLine(testName);
+            }
+        }
         Console.WriteLine("--------------");
         if (TestEngine.Exceptions.Any())
         {
@@ -31,6 +63,15 @@ public static class Program
         }
 
         Context.Show();
+
+        var runTests = Environment.GetEnvironmentVariable("RICAUN_RUN_TESTS");
+        if (string.IsNullOrEmpty(runTests))
+        {
+            Console.WriteLine("--------------");
+            Console.WriteLine("Skipping test execution.");
+            return;
+        }
+
         var testStopwatch = System.Diagnostics.Stopwatch.StartNew();
 
         if (testNames.Length > 1)

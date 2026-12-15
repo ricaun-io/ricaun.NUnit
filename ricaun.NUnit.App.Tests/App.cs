@@ -3,10 +3,9 @@ namespace ricaun.NUnit.App.Tests
     public class App
     {
         const string AppName = "ricaun.NUnit.App.exe";
-        public static string Run(string args) => Run(new[] { args });
-        public static string Run(string[] args) => Run(args, out _);
-        public static string Run(string args, out int exitCode) => Run(new[] { args }, out exitCode);
-        public static string Run(string[] args, out int exitCode)
+        public static string Run(string args) => Run(args, out var exitCode);
+        public static string Run(string args, out int exitCode) => Run(new[] { args }, null, null, true, out exitCode);
+        public static string Run(string[] args, string culture, string directoryResolver, bool runTests, out int exitCode)
         {
             var assembly = typeof(App).Assembly;
             var appFile = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(assembly.Location), AppName);
@@ -20,6 +19,10 @@ namespace ricaun.NUnit.App.Tests
             process.StartInfo.UseShellExecute = false;
             process.StartInfo.RedirectStandardOutput = true;
             process.StartInfo.RedirectStandardError = true;
+
+            process.StartInfo.EnvironmentVariables["RICAUN_DEFAULT_CULTURE"] = culture;
+            process.StartInfo.EnvironmentVariables["RICAUN_DIRECTORY_RESOLVER"] = directoryResolver;
+            process.StartInfo.EnvironmentVariables["RICAUN_RUN_TESTS"] = runTests ? "1" : null;
 
             process.Start();
             process.WaitForExit(1000);

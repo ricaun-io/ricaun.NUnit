@@ -8,7 +8,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Features
 - Improve assembly resolve when culture language is different.
 ### Updates
-- Update `AssemblyResolveService` use different logic when culture language is required. (Fix: #38)
+- Update `AssemblyResolveService` to use different logic when culture language is required. (Fix: #38)
+### App
+- Create logic to change culture language, directory resolver and run tests in `App` project.
+### Tests
+- Create `Revit` tests using different culture language.
+
 ## [1.6.0] / 2026-12-07
 ### Features
 - Support `NUnit` with version greater than `3.13.3`. (Fix: #35)
