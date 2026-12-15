@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [1.6.1] / 2026-12-15
+### Features
+- Improve assembly resolve when culture language is different.
+### Updates
+- Update `AssemblyResolveService` use different logic when culture language is required. (Fix: #38)
 ## [1.6.0] / 2026-12-07
 ### Features
 - Support `NUnit` with version greater than `3.13.3`. (Fix: #35)
@@ -286,6 +291,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Test with Console Output
 
 [vNext]: ../../compare/1.0.0...HEAD
+[1.6.1]: ../../compare/1.6.0...1.6.1
 [1.6.0]: ../../compare/1.5.0...1.6.0
 [1.5.0]: ../../compare/1.4.1...1.5.0
 [1.4.1]: ../../compare/1.4.0...1.4.1
