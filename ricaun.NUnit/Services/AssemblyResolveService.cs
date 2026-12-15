@@ -34,6 +34,10 @@ namespace ricaun.NUnit.Services
 
             Assembly assembly = ReadExistingAssembly(requestedAssemblyName);
 
+            var requestCultureAssembly = !string.IsNullOrEmpty(requestedAssemblyName.CultureName);
+            if (assembly is null && requestCultureAssembly)
+                return LoadAssemblyWithCulture(requestedAssemblyName);
+
             if (assembly is null)
                 assembly = LoadAssemblyWithPattern(requestedAssemblyName, requestedAssemblyName.Name);
 
@@ -43,9 +47,33 @@ namespace ricaun.NUnit.Services
             return assembly;
         }
 
+        private Assembly LoadAssemblyWithCulture(AssemblyName name)
+        {
+            if (string.IsNullOrWhiteSpace(directory))
+                return null;
+
+            if (!Directory.Exists(directory))
+                return null;
+
+            var directoryCulture = Path.Combine(directory, name.CultureName);
+            if (Directory.Exists(directoryCulture))
+            {
+                var file = Path.Combine(directoryCulture, $"{name.Name}.dll");
+                if (File.Exists(file))
+                {
+                    Debug.WriteLine($"AssemblyResolve: [Load] {name} from {file}");
+                    return Assembly.LoadFile(file);
+                }
+            }
+            return null;
+        }
+
         private Assembly LoadAssemblyWithPattern(AssemblyName name, string pattern = "*")
         {
             if (string.IsNullOrWhiteSpace(directory))
+                return null;
+
+            if (!Directory.Exists(directory))
                 return null;
 
             var searchOption = includeSubDirectories ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly;
