@@ -12,7 +12,8 @@ public static class Context
             Console.WriteLine($"Context: {context}");
             foreach (var assembly in context.Assemblies.OrderBy(e => e.ToString()))
             {
-                Console.WriteLine($" Assembly: {assembly}");
+                if (Path.GetDirectoryName(assembly.Location) != Path.GetDirectoryName(typeof(object).Assembly.Location))
+                    Console.WriteLine($" Assembly: {assembly}");
             }
         }
         Console.WriteLine("--------------");

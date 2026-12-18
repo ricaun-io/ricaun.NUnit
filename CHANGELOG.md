@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [1.6.2] / 2026-12-18
 ### Updates
 - Update `AssemblyResolveService` to ignore invalid `AssemblyLoadContext`. (Fix: #40)
+### Tests
+- Create `AssemblyLoadContext_Tests` to ignore invalid `AssemblyLoadContext`.
+
 ## [1.6.1] / 2026-12-15
 ### Features
 - Improve assembly resolve when culture language is different.
